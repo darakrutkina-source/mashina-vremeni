@@ -6,103 +6,112 @@
 <title>Машина времени</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: тишина, пустота, свет — пространство между мыслями
-   IDEA: тёмная пустота, в которую сверху падает свет; ты — маленькая фигура в луче
-   PICTURE: один луч, пятно света на полу, крошечная фигура, лёгкое зерно
-   COLOUR and TYPE: графит #131415, свет #f0f0ec, только монохром; Montserrat 200–600
-   LAYOUT: одна колонка по центру, шаги как кадры одного фильма */
-:root{color-scheme:dark;--bg:#131415;--ink:#ecece8;--dim:rgba(236,236,232,.55);--faint:rgba(236,236,232,.22);--light:#f0f0ec}
+/* VOICE: тихо и прямо
+   IDEA: светлый зал в густом белом тумане, колонны уходят вверх, внизу маленькая фигура
+   PICTURE: колонны, туман, луч сверху, фигура, весельная лодка
+   COLOUR and TYPE: туманный белый #eeeeeb, графит #1d1e1f; Montserrat 300/400/600
+   LAYOUT: одна колонка по центру */
+:root{color-scheme:light;--bg:#eeeeeb;--ink:#1d1e1f;--dim:rgba(29,30,31,.58);--faint:rgba(29,30,31,.2)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* сцена */
-.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#111213}
-.shaft{position:absolute;left:30%;right:30%;top:-10%;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.03) 50%,rgba(255,255,255,.1));filter:blur(40px)}
-.floor{position:absolute;left:8%;right:8%;bottom:-22vh;height:44vh;background:radial-gradient(ellipse 50% 45% at 50% 45%,rgba(240,240,236,.92),rgba(240,240,236,.35) 45%,rgba(240,240,236,0) 75%);animation:breathe 9s ease-in-out infinite alternate}
-@keyframes breathe{to{opacity:.78;transform:scaleX(1.04)}}
-.figure{position:absolute;left:50%;bottom:5vh;width:9px;height:26px;margin-left:-4px;opacity:.9}
-.fog{position:absolute;border-radius:50%;filter:blur(70px);background:radial-gradient(circle,rgba(240,240,236,.07),rgba(240,240,236,0) 70%);animation:drift 50s ease-in-out infinite alternate}
-@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(10vw,-6vh) scale(1.2)}}
-.grain{position:fixed;inset:-50%;z-index:9;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(5) infinite}
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#f5f5f2 0%,#ebebe7 55%,#e2e1dd 100%)}
+.col{position:absolute;top:-4%}
+.c1{left:9%;width:11%;bottom:24%;background:linear-gradient(90deg,#cfcfcb,#dcdcd8 70%,#f3f3f0)}
+.c2{right:9%;width:11%;bottom:24%;background:linear-gradient(90deg,#d6d6d2,#c9c9c5)}
+.c3{left:27%;width:6%;bottom:30%;background:linear-gradient(90deg,#dddcd8,#ecebe8);opacity:.7}
+.c4{right:27%;width:6%;bottom:30%;background:linear-gradient(90deg,#e6e5e2,#d8d7d3);opacity:.7}
+.haze{position:absolute;left:-10%;right:-10%;bottom:0;height:52%;background:linear-gradient(180deg,rgba(242,242,239,0),rgba(242,242,239,.85) 45%,#f0f0ed)}
+.shaft{position:absolute;left:34%;right:34%;top:-10%;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35) 60%,rgba(255,255,255,0));filter:blur(40px)}
+.fog{position:absolute;border-radius:50%;filter:blur(60px);background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(12vw,-5vh) scale(1.2)}}
+.figure{position:absolute;left:50%;bottom:7vh;width:9px;height:26px;margin-left:-4px}
+.shadow{position:absolute;left:50%;bottom:calc(7vh - 4px);width:46px;height:6px;margin-left:-23px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.22),rgba(0,0,0,0) 70%)}
+.grain{position:fixed;inset:-50%;z-index:9;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(5) infinite}
 @keyframes grain{20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
 /* экраны */
-main{position:relative;z-index:3;min-height:100%;display:grid;place-items:center;padding:56px max(5vw,16px) 22vh}
-.screen{grid-area:1/1;width:min(720px,100%);text-align:center;display:none;opacity:0;filter:blur(14px);transform:translateY(10px);transition:opacity 1s,filter 1s,transform 1s}
+main{position:relative;z-index:3;min-height:100%;display:grid;place-items:center;padding:56px max(5vw,16px) 18vh}
+.screen{grid-area:1/1;width:min(700px,100%);text-align:center;display:none;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
 .screen.on{display:block}
-.screen.vis{opacity:1;filter:blur(0);transform:none}
-h1,h2{font-weight:300;line-height:1.1;margin:.3em 0 .5em;text-transform:uppercase;letter-spacing:.06em;text-wrap:balance}
-h1{font-size:clamp(32px,6vw,52px)}
-h2{font-size:clamp(22px,3.6vw,32px);letter-spacing:.03em;text-transform:none}
-h1 b,h2 b{font-weight:600}
-.lead{color:var(--dim);max-width:32em;margin:0 auto 2em;font-size:15px}
-.cap,.num,.small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:400}
-button,.btn{font:400 12px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);background:rgba(19,20,21,.72);padding:16px 30px;min-height:48px;cursor:pointer;border:1px solid rgba(236,236,232,.45);border-radius:0;transition:background .4s,color .4s,border-color .4s;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;backdrop-filter:blur(4px)}
-button:hover,.btn:hover{background:var(--light);color:#111;border-color:var(--light)}
-button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--light);outline-offset:5px}
-button.ghost{border-color:transparent;background:rgba(19,20,21,.5);color:var(--dim);backdrop-filter:none}
+.screen.vis{opacity:1;transform:none}
+h1,h2{font-weight:300;line-height:1.15;margin:.2em 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px);text-transform:uppercase;letter-spacing:.05em}
+h1 b{font-weight:600}
+h2{font-size:clamp(22px,3.4vw,30px)}
+.lead{color:var(--dim);max-width:30em;margin:0 auto 2em;font-size:15px}
+.num,.small,.cap{font-size:12px;letter-spacing:.08em;color:var(--dim)}
+button,.btn{font:400 14px/1 Montserrat,sans-serif;letter-spacing:.04em;color:var(--ink);background:rgba(255,255,255,.6);padding:15px 28px;min-height:48px;cursor:pointer;border:1px solid rgba(29,30,31,.45);border-radius:0;transition:background .3s,color .3s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;backdrop-filter:blur(6px)}
+button:hover,.btn:hover{background:var(--ink);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--ink);outline-offset:5px}
+button.ghost{border-color:transparent;background:transparent;color:var(--dim);backdrop-filter:none}
 button.ghost:hover{color:var(--ink);background:transparent}
-input,textarea{font:300 22px/1.4 Montserrat,sans-serif;color:var(--ink);width:min(420px,100%);padding:10px 4px;background:transparent;border:0;border-bottom:1px solid rgba(236,236,232,.4);text-align:center;border-radius:0}
-input::placeholder,textarea::placeholder{color:rgba(236,236,232,.3)}
-textarea{width:100%;min-height:150px;resize:vertical;font-size:19px;text-align:left;border:1px solid var(--faint);padding:16px 18px;background:rgba(19,20,21,.45);backdrop-filter:blur(6px)}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.hint{min-height:1.4em;margin-top:10px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+input,textarea{font:400 20px/1.4 Montserrat,sans-serif;color:var(--ink);width:min(400px,100%);padding:10px 4px;background:transparent;border:0;border-bottom:1px solid rgba(29,30,31,.45);text-align:center;border-radius:0}
+input::placeholder,textarea::placeholder{color:rgba(29,30,31,.35)}
+textarea{width:100%;min-height:150px;resize:vertical;font-size:17px;text-align:left;border:1px solid var(--faint);padding:16px 18px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hint{min-height:1.4em;margin-top:10px;font-size:13px;color:var(--dim)}
 .shake{animation:shake .45s}
 @keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 /* фото */
-.frame{width:min(520px,100%);margin:0 auto;padding:12px;border:1px solid var(--faint);background:rgba(19,20,21,.4);backdrop-filter:blur(4px)}
-.lens{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1c1d1e}
+.frame{width:min(500px,100%);margin:0 auto;padding:12px;border:1px solid var(--faint);background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.lens{position:relative;aspect-ratio:4/3;overflow:hidden;background:#dcdcd8}
 .lens video,.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lens video{transform:scaleX(-1);filter:grayscale(1) contrast(1.08)}
-.count{position:absolute;inset:0;display:grid;place-items:center;font:200 110px Montserrat,sans-serif;color:#fff;text-shadow:0 0 40px rgba(0,0,0,.5)}
+.lens video{transform:scaleX(-1);filter:grayscale(1) contrast(1.05)}
+.count{position:absolute;inset:0;display:grid;place-items:center;font:300 110px Montserrat,sans-serif;color:#fff;text-shadow:0 0 30px rgba(0,0,0,.35)}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.go{animation:flash .8s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
-.frame .cap{margin-top:12px}
+.frame .cap{margin-top:10px}
 .nocam{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:var(--dim);font-size:14px}
-.upload{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);cursor:pointer;display:inline-block;margin-top:18px;border-bottom:1px solid var(--faint);padding-bottom:3px}
+.upload{font-size:13px;color:var(--dim);cursor:pointer;display:inline-block;margin-top:18px;border-bottom:1px solid var(--faint);padding-bottom:2px}
 .upload:hover{color:var(--ink)}
 .upload input{display:none}
 /* вопросы */
-.prog{display:flex;align-items:center;gap:18px;max-width:440px;margin:0 auto 26px}
+.prog{display:flex;align-items:center;gap:16px;max-width:420px;margin:0 auto 24px}
 .track{flex:1;height:1px;background:var(--faint);position:relative}
-.track i{position:absolute;left:0;top:-.5px;height:2px;background:var(--light);width:0;transition:width .7s ease}
+.track i{position:absolute;left:0;top:-.5px;height:2px;background:var(--ink);width:0;transition:width .6s ease}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
-.opt{font:300 16px/1.35 Montserrat,sans-serif;letter-spacing:.01em;text-transform:none;padding:18px;min-height:76px;background:rgba(19,20,21,.5);border-color:var(--faint);backdrop-filter:blur(6px)}
-.opt.pick{background:var(--light);color:#111;border-color:var(--light)}
-.qwrap{transition:opacity .4s,transform .4s,filter .4s}
-.qwrap.out{opacity:0;transform:translateY(-10px);filter:blur(8px)}
+.opt{font-size:15px;line-height:1.35;letter-spacing:0;padding:16px 18px;min-height:72px;border-color:var(--faint)}
+.opt.pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qwrap{transition:opacity .35s,transform .35s}
+.qwrap.out{opacity:0;transform:translateY(-8px)}
 .counter{text-align:right;margin-top:8px}
 /* лодка */
-.sea{width:100%;height:auto;display:block}
-.sea .rip{fill:none;stroke:rgba(17,17,17,.35);stroke-width:1}
-.boat{animation:sail 28s linear forwards}
-@keyframes sail{from{transform:translate(-120px,0)}to{transform:translate(1120px,0)}}
-.bob{animation:bob 4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(3px) rotate(2deg)}}
-.lines p{font-size:clamp(17px,2.4vw,21px);margin:.5em 0;opacity:0;filter:blur(10px);transition:opacity 2.4s,filter 2.4s}
-.lines p.vis{opacity:1;filter:none}
-.lines p b{font-weight:600}
+.sea{width:100%;height:auto;display:block;overflow:visible}
+.sea .rip{fill:none;stroke:rgba(29,30,31,.28);stroke-width:1}
+.boat{animation:row 30s linear forwards}
+@keyframes row{from{transform:translateX(-80px)}to{transform:translateX(1080px)}}
+.bob{animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+.oar{transform-origin:2px -14px;animation:stroke 3.6s ease-in-out infinite}
+@keyframes stroke{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+.lines p{font-size:clamp(17px,2.4vw,20px);margin:.45em 0;opacity:0;transition:opacity 1.6s}
+.lines p.vis{opacity:1}
 /* видео */
-.stage{width:100%;aspect-ratio:16/9;background:#0e0f10;border:1px solid var(--faint);overflow:hidden}
+.stage{width:100%;aspect-ratio:16/9;background:#eeeeeb;border:1px solid var(--faint);overflow:hidden}
 .stage canvas,.stage video{width:100%;height:100%;display:block}
 .bar{height:1px;margin:22px auto 12px;max-width:360px;background:var(--faint)}
-.bar i{display:block;height:100%;width:0;background:var(--light)}
-.note{margin:22px auto 0;max-width:30em;font-size:13px;color:var(--dim)}
-.sound{position:fixed;top:12px;right:12px;z-index:7;font-size:10px;min-height:40px;padding:10px 14px;border-color:transparent;background:transparent;color:var(--dim)}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.note{margin:20px auto 0;max-width:30em;font-size:13px;color:var(--dim)}
+.sound{position:fixed;top:12px;right:12px;z-index:7;font-size:12px;min-height:40px;padding:10px 14px;border-color:transparent;background:transparent;color:var(--dim);backdrop-filter:none}
 .sound:hover{background:transparent;color:var(--ink)}
-@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}main{padding-bottom:20vh}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:54px}.c1,.c2{width:9%}.c1{left:3%}.c2{right:3%}.c3{left:16%}.c4{right:16%}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
+  <div class="col c3"></div><div class="col c4"></div>
+  <div class="col c1"></div><div class="col c2"></div>
   <div class="shaft"></div>
   <div id="fogs"></div>
-  <div class="floor"></div>
-  <svg class="figure" viewBox="0 0 9 26"><circle cx="4.5" cy="2.6" r="2.4" fill="#0d0d0d"/><path d="M1.6 6.2h5.8l1.2 13.4-1.4.2-.6 6H2.4l-.6-6-1.4-.2z" fill="#0d0d0d"/></svg>
+  <div class="haze"></div>
+  <div class="shadow"></div>
+  <svg class="figure" viewBox="0 0 9 26"><circle cx="4.5" cy="2.6" r="2.4" fill="#1a1a1a"/><path d="M1.6 6.2h5.8l1.2 13.4-1.4.2-.6 6H2.4l-.6-6-1.4-.2z" fill="#1a1a1a"/></svg>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <button class="sound" id="soundBtn" hidden>звук вкл</button>
@@ -110,87 +119,93 @@ textarea{width:100%;min-height:150px;resize:vertical;font-size:19px;text-align:l
 <main>
   <section class="screen on vis" id="s-name">
     <h1>Машина <b>времени</b></h1>
-    <p class="lead">Она заберёт этот год — твоё лицо, ответы, мысли — и унесёт их в безвременье. А потом вернёт тебе коротким фильмом.</p>
+    <p class="lead">Ответь на вопросы про свой год. В конце машина соберёт из ответов и фотографии короткий фильм.</p>
     <form id="nameForm" novalidate>
-      <input id="nameIn" autocomplete="given-name" maxlength="30" placeholder="как тебя зовут" aria-label="Имя">
+      <input id="nameIn" autocomplete="given-name" maxlength="30" placeholder="Твоё имя" aria-label="Имя">
       <div class="hint" id="nameHint"></div>
-      <div class="row"><button type="submit" id="startBtn">запустить</button></div>
+      <div class="row"><button type="submit" id="startBtn">Начать</button></div>
     </form>
   </section>
 
   <section class="screen" id="s-photo">
-    <h2 id="photoTitle">Посмотри в свет</h2>
-    <p class="lead">Машине нужен твой портрет. Снимок сделается через три секунды.</p>
+    <h2 id="photoTitle">Нужна фотография</h2>
+    <p class="lead">Снимок сделается через три секунды после нажатия.</p>
     <div class="frame">
       <div class="lens">
         <video id="cam" playsinline muted autoplay></video>
         <img id="shotImg" alt="Твой снимок" hidden>
-        <div class="nocam" id="nocam" hidden>Камера недоступна. Загрузи своё фото — оно подойдёт не хуже.</div>
+        <div class="nocam" id="nocam" hidden>Камера недоступна. Загрузи фото с устройства.</div>
         <div class="count" id="count"></div>
         <div class="flash" id="flash"></div>
       </div>
       <div class="cap" id="photoCap"></div>
     </div>
     <div class="row">
-      <button id="snapBtn">сделать снимок</button>
-      <button id="retakeBtn" class="ghost" hidden>переснять</button>
-      <button id="photoNext" hidden>дальше</button>
+      <button id="snapBtn">Сфотографироваться</button>
+      <button id="retakeBtn" class="ghost" hidden>Переснять</button>
+      <button id="photoNext" hidden>Дальше</button>
     </div>
-    <label class="upload">или загрузить фото<input type="file" id="fileIn" accept="image/*"></label>
+    <label class="upload">Загрузить фото<input type="file" id="fileIn" accept="image/*"></label>
   </section>
 
   <section class="screen" id="s-quiz">
-    <div class="prog"><div class="track"><i id="qBar"></i></div><div class="num" id="qNum">1 / 20</div></div>
+    <div class="prog"><div class="track"><i id="qBar"></i></div><div class="num" id="qNum">1 из 20</div></div>
     <div class="qwrap" id="qWrap"><h2 id="qText"></h2><div class="opts" id="qOpts"></div></div>
-    <div class="row"><button class="ghost" id="qBack">назад</button></div>
+    <div class="row"><button class="ghost" id="qBack">Назад</button></div>
   </section>
 
   <section class="screen" id="s-text">
-    <div class="num" id="tNum">мысль 1 из 3</div>
+    <div class="num" id="tNum">Вопрос 1 из 3</div>
     <div class="qwrap" id="tWrap">
       <h2 id="tText"></h2>
-      <textarea id="tIn" maxlength="280" placeholder="пиши как есть…" aria-label="Твой ответ"></textarea>
+      <textarea id="tIn" maxlength="280" placeholder="Пара предложений" aria-label="Твой ответ"></textarea>
       <div class="counter small" id="tCount">0 / 280</div>
     </div>
-    <div class="row"><button class="ghost" id="tBack">назад</button><button id="tNext" disabled>дальше</button></div>
+    <div class="row"><button class="ghost" id="tBack">Назад</button><button id="tNext" disabled>Дальше</button></div>
   </section>
 
   <section class="screen" id="s-boat">
-    <svg class="sea" viewBox="0 0 1000 300" aria-hidden="true">
+    <svg class="sea" viewBox="0 0 1000 260" aria-hidden="true">
       <defs>
-        <radialGradient id="pool" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#f0f0ec" stop-opacity=".95"/><stop offset=".5" stop-color="#f0f0ec" stop-opacity=".35"/><stop offset="1" stop-color="#f0f0ec" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity="1"/><stop offset=".8" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="edge"><rect x="0" y="0" width="1000" height="260" fill="url(#fadeL)"/></mask>
       </defs>
-      <ellipse cx="500" cy="190" rx="520" ry="120" fill="url(#pool)"/>
-      <g id="rips"></g>
-      <g transform="translate(0 180)"><g class="boat"><g class="bob">
-        <path fill="#0f0f10" d="M-46 0h92l-14 14h-64zM-1-66h2V0h-2zM4-62l34 56H4zM-4-50l-24 44h24z"/>
-        <path fill="#0f0f10" opacity=".14" d="M-46 16h92l-14 10h-64zM4 30l34 40H4z"/>
-      </g></g></g>
+      <g mask="url(#edge)">
+        <path d="M0 160H1000" stroke="rgba(29,30,31,.35)" stroke-width="1"/>
+        <g id="rips"></g>
+        <g transform="translate(0 160)"><g class="boat"><g class="bob"><g transform="scale(1.5)">
+          <path fill="#1d1e1f" d="M-58-10Q-54 2-38 8H38Q54 2 58-10Q0-5-58-10Z"/>
+          <circle cx="4" cy="-31" r="4.6" fill="#1d1e1f"/>
+          <path fill="#1d1e1f" d="M-3-25h13l2 17H-5z"/>
+          <g class="oar"><path d="M2-14L-46 16" stroke="#1d1e1f" stroke-width="2.4" stroke-linecap="round"/><path fill="#1d1e1f" d="M-46 16l-10 7 2 2 11-6z"/></g>
+          <path fill="#1d1e1f" opacity=".12" d="M-58 10Q-54 0-38-4H38Q54 0 58 10Q0 6-58 10Z" transform="translate(0 6)"/>
+        </g></g></g></g>
+      </g>
     </svg>
     <div class="lines" id="boatLines">
-      <p>Лодка уже отчалила.</p>
-      <p>Она увозит твой год туда, где <b>нет часов</b> и календарей.</p>
+      <p>Лодка увозит твои ответы.</p>
+      <p>Через год они вернутся к тебе.</p>
       <p id="boatName"></p>
     </div>
-    <div class="row"><button id="boatNext" hidden>проводить лодку</button></div>
+    <div class="row"><button id="boatNext" hidden>Дальше</button></div>
   </section>
 
   <section class="screen" id="s-video">
-    <h2>Куда прислать <b>фильм</b>?</h2>
-    <p class="lead">Машина соберёт видео из твоего портрета, ответов и мыслей. Это займёт около минуты.</p>
+    <h2>Куда отправить фильм?</h2>
+    <p class="lead">Видео длится около минуты и собирается прямо сейчас. Не закрывай вкладку, пока идёт сборка.</p>
     <form id="mailForm" novalidate>
-      <input id="mailIn" type="email" inputmode="email" autocomplete="email" placeholder="почта" aria-label="Почта">
+      <input id="mailIn" type="email" inputmode="email" autocomplete="email" placeholder="Почта" aria-label="Почта">
       <div class="hint" id="mailHint"></div>
-      <div class="row"><button type="submit">собрать видео</button></div>
+      <div class="row"><button type="submit">Собрать фильм</button></div>
     </form>
     <div id="renderBox" hidden>
       <div class="stage"><canvas id="cv" width="1280" height="720"></canvas></div>
       <div class="bar"><i id="barFill"></i></div>
-      <div class="small" id="renderTxt">машина собирает фильм · не сворачивай вкладку</div>
+      <div class="small" id="renderTxt">Идёт сборка. Не сворачивай вкладку.</div>
     </div>
     <div id="doneBox" hidden>
       <div class="stage"><video id="outVid" controls playsinline></video></div>
-      <div class="row"><a class="btn" id="dlLink">скачать видео</a><button class="ghost" id="againBtn">пройти заново</button></div>
+      <div class="row"><a class="btn" id="dlLink">Скачать видео</a><button class="ghost" id="againBtn">Пройти заново</button></div>
       <p class="note" id="mailNote"></p>
     </div>
   </section>
@@ -200,38 +215,39 @@ textarea{width:100%;min-height:150px;resize:vertical;font-size:19px;text-align:l
 {
 const $=s=>document.querySelector(s);
 const QUIZ=[
- {q:'Если бы этот год был погодой, то какой?',k:'погода года',a:['Тёплый летний дождь','Ясное морозное утро','Туман, сквозь который светит солнце','Гроза с радугой в конце']},
- {q:'Какой звук лучше всего описывает твой год?',k:'звук года',a:['Смех на кухне ночью','Стук колёс поезда','Шелест страниц','Музыка в наушниках']},
- {q:'Чего в этом году было больше всего?',k:'больше всего было',a:['Новых людей','Новых мест','Новых мыслей','Тёплых вечеров с близкими']},
- {q:'Если бы год был книгой, какой у неё жанр?',k:'жанр года',a:['Приключения','Тихий роман','Сборник коротких историй','Дневник путешественника']},
- {q:'Какое время суток было твоим?',k:'моё время суток',a:['Раннее утро','Ленивый полдень','Закат','Глубокая ночь']},
- {q:'Какого цвета этот год?',k:'цвет года',a:['Тёплый жёлтый','Глубокий синий','Нежно-зелёный','Пыльно-розовый']},
- {q:'Что из этого года хочется забрать с собой?',k:'забираю с собой',a:['Одно воспоминание','Одного человека','Одну привычку','Одно чувство']},
- {q:'Лучший отдых этого года — это…',k:'лучший отдых',a:['Дорога куда-нибудь','Плед и любимый сериал','Прогулка без цели','Встреча с друзьями']},
- {q:'Какую фразу хочется сказать себе из этого года?',k:'фраза себе',a:['«Ты справишься»','«Не спеши»','«Попробуй»','«Ты молодец»']},
- {q:'Если бы этот год был напитком…',k:'вкус года',a:['Какао с маршмеллоу','Крепкий кофе','Чай с лимоном','Лимонад со льдом']},
- {q:'Какое животное похоже на тебя в этом году?',k:'мой зверь',a:['Кот, который всё делает по-своему','Птица, которая всегда в пути','Ёж: снаружи колючки, внутри мягко','Лиса: любопытство и хитрость']},
- {q:'Где тебе было лучше всего?',k:'лучшее место',a:['Дома','В дороге','У воды','Там, где были мои люди']},
- {q:'Что удивило тебя в этом году?',k:'удивило',a:['Собственная смелость','Люди вокруг','Как быстро летит время','Маленькие радости']},
- {q:'Какой саундтрек у твоего года?',k:'саундтрек',a:['Спокойный лоу-фай','Громкий поп','Что-то из детства','Классика']},
- {q:'В какой день этого года хочется вернуться?',k:'вернуться бы в',a:['День, когда всё получилось','Обычный тихий день','День, полный смеха','В этот самый день']},
- {q:'Чему тебя научил этот год?',k:'урок года',a:['Отпускать','Просить о помощи','Радоваться мелочам','Не бояться начинать']},
- {q:'Что ты чувствуешь, оглядываясь на этот год?',k:'чувство',a:['Благодарность','Лёгкую грусть','Гордость','Всё сразу']},
- {q:'Каким ты хочешь видеть следующий год?',k:'следующий год',a:['Спокойным','Ярким','Полным приключений','Полным любви']},
- {q:'Что лодка времени должна увезти навсегда?',k:'лодка увезёт',a:['Усталость','Страхи','Сомнения','Ничего — всё пригодится']},
- {q:'О чём будет желание над свечами?',k:'желание',a:['Секрет — не скажу','Чтобы все были рядом','Чтобы мечта сбылась','Чтобы было много чудес']}
+ {q:'Этот год для тебя был скорее про что?',k:'год был про',a:['Учёбу или работу','Людей вокруг','Себя','Выживание']},
+ {q:'Что ты сейчас ценишь больше, чем год назад?',k:'ценю больше',a:['Время наедине с собой','Честность','Спокойствие','Деньги']},
+ {q:'Если близкий человек поступил с тобой плохо, ты…',k:'когда обидели',a:['Говоришь прямо','Делаешь вид, что всё нормально','Тихо отдаляешься','Быстро прощаешь']},
+ {q:'Что важнее: доказать свою правоту или сохранить отношения?',k:'правота или отношения',a:['Правота','Отношения','Зависит от человека','До сих пор не знаю']},
+ {q:'Чьё мнение влияло на тебя сильнее всего в этом году?',k:'кто влиял',a:['Семьи','Друзей','Интернета','Только моё']},
+ {q:'Как ты относишься к своим ошибкам этого года?',k:'мои ошибки',a:['До сих пор стыдно','Это был опыт','Уже не вспоминаю','Ни о чём не жалею']},
+ {q:'Деньги в этом году для тебя это…',k:'деньги',a:['Свобода','Тревога','Просто инструмент','Пока не моя тема']},
+ {q:'Чего в этом году было больше: комфорта или нового?',k:'комфорт или новое',a:['Комфорта','Нового','Поровну','Хотелось нового, но было страшно']},
+ {q:'Как ты сейчас относишься к соцсетям?',k:'соцсети',a:['Без них никак','Устаю от них','Почти не захожу','Веду свои, и мне нравится']},
+ {q:'Что для тебя значит быть взрослым?',k:'быть взрослым',a:['Отвечать за свои решения','Самому себя обеспечивать','Уметь говорить «нет»','Пока не хочу об этом думать']},
+ {q:'Одиночество в этом году было для тебя…',k:'одиночество',a:['Отдыхом','Испытанием','Его почти не было','Обычным делом']},
+ {q:'Чего ты больше всего боялся или боялась в этом году?',k:'главный страх',a:['Не успеть','Разочаровать близких','Остаться без своих людей','Ошибиться с выбором']},
+ {q:'Что в тебе поменялось за этот год?',k:'что поменялось',a:['Характер','Взгляды','Окружение','Всё по-прежнему']},
+ {q:'Где ты чувствуешь себя на своём месте?',k:'на своём месте',a:['Дома','С друзьями','Когда занимаюсь любимым делом','Пока нигде']},
+ {q:'Что ты будешь отстаивать, даже если все против?',k:'буду отстаивать',a:['Своих людей','Свои взгляды','Свою свободу','Свой вкус']},
+ {q:'Как ты принимаешь важные решения?',k:'решения',a:['Долго думаю','Слушаю интуицию','Советуюсь','Откладываю до последнего']},
+ {q:'Честность или доброта, если нельзя и то и другое?',k:'честность или доброта',a:['Честность','Доброта','Смотря с кем','Промолчу']},
+ {q:'С чем ты попрощался или попрощалась в этом году?',k:'оставляю позади',a:['С людьми, которые тянули вниз','С привычкой всем угождать','С чужими ожиданиями','Ни с чем, всё на месте']},
+ {q:'Чего ты хочешь от следующего года?',k:'от следующего года',a:['Стабильности','Перемен','Любви','Денег и свободы']},
+ {q:'Этот год одним словом:',k:'одним словом',a:['Тяжёлый','Важный','Смешной','Переломный']}
 ];
-const TEXTQ=['Какой момент этого года ты хочешь запомнить навсегда?','Что ты хочешь сказать себе через год?','О чём ты мечтаешь в новом году жизни?'];
+const TEXTQ=['Что в этом году случилось с тобой впервые?','Какое решение этого года ты считаешь самым правильным?','Что ты хочешь сказать себе, когда откроешь это видео через год?'];
 const S={name:'',photo:null,ans:Array(20).fill(null),txt:['','',''],mail:''};
 const today=new Date();
 const dateStr=today.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(' г.','');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
-/* сцена: туман */
+/* туман и рябь */
 (()=>{
-  const f=$('#fogs');let s='';
-  for(let i=0;i<3;i++){const z=30+Math.random()*30;s+=`<div class="fog" style="width:${z}vw;height:${z}vw;left:${Math.random()*80}%;top:${20+Math.random()*60}%;animation-delay:${-Math.random()*50}s"></div>`}
-  f.innerHTML=s;
-  let r='';for(let i=0;i<7;i++){const y=196+i*9,w=60+i*55;r+=`<path class="rip" d="M${500-w} ${y}h${w*.7}m${w*.2} 0h${w*.5}m${w*.15} 0h${w*.45}" opacity="${(1-i/8).toFixed(2)}"/>`}
+  let s='';
+  for(let i=0;i<6;i++){const z=26+Math.random()*28;s+=`<div class="fog" style="width:${z}vw;height:${z}vw;left:${Math.random()*85-5}%;top:${10+Math.random()*70}%;animation-delay:${-Math.random()*46}s"></div>`}
+  $('#fogs').innerHTML=s;
+  let r='';for(let i=0;i<6;i++){const y=172+i*11,w=70+i*60;r+=`<path class="rip" d="M${500-w} ${y}h${w*.6}m${w*.25} 0h${w*.5}m${w*.2} 0h${w*.4}" opacity="${(1-i/7).toFixed(2)}"/>`}
   $('#rips').innerHTML=r;
 })();
 
@@ -245,23 +261,23 @@ function startAudio(){
     master.connect(outGain);outGain.connect(AC.destination);
     try{recDest=AC.createMediaStreamDestination();master.connect(recDest)}catch(e){recDest=null}
     master.gain.linearRampToValueAtTime(.9,AC.currentTime+5);
-    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=800;lp.connect(master);
-    [110,164.81,220,246.94,329.63].forEach((f,i)=>{
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);
+    [146.83,220,293.66,369.99,440].forEach((f,i)=>{
       const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
       o.type=i%2?'triangle':'sine';o.frequency.value=f;o.detune.value=(Math.random()-.5)*8;
-      g.gain.value=.02;l.frequency.value=.04+Math.random()*.07;lg.gain.value=.016;
+      g.gain.value=.018;l.frequency.value=.04+Math.random()*.07;lg.gain.value=.014;
       l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()});
     const buf=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),d=buf.getChannelData(0);
     for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const n=AC.createBufferSource();n.buffer=buf;n.loop=true;
-    const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;bp.Q.value=.5;
+    const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.5;
     const ng=AC.createGain();ng.gain.value=.01;const nl=AC.createOscillator(),nlg=AC.createGain();nl.frequency.value=.06;nlg.gain.value=.008;
     nl.connect(nlg);nlg.connect(ng.gain);n.connect(bp);bp.connect(ng);ng.connect(master);n.start();nl.start();
     const dl=AC.createDelay(2);dl.delayTime.value=.6;const fb=AC.createGain();fb.gain.value=.4;dl.connect(fb);fb.connect(dl);dl.connect(master);
-    const notes=[440,493.88,554.37,659.25,739.99,880];
+    const notes=[587.33,659.25,739.99,880,987.77];
     const bell=()=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.value=notes[Math.floor(Math.random()*notes.length)];
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.5);
-      o.connect(g);g.connect(master);g.connect(dl);o.start(t);o.stop(t+3.6);setTimeout(bell,3000+Math.random()*4500)};
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.5);
+      o.connect(g);g.connect(master);g.connect(dl);o.start(t);o.stop(t+3.6);setTimeout(bell,3500+Math.random()*4500)};
     setTimeout(bell,2000);
     $('#soundBtn').hidden=false;
   }catch(e){AC=null}
@@ -269,12 +285,11 @@ function startAudio(){
 $('#soundBtn').onclick=()=>{soundOn=!soundOn;if(outGain)outGain.gain.setTargetAtTime(soundOn?1:0,AC.currentTime,.3);$('#soundBtn').textContent='звук '+(soundOn?'вкл':'выкл')};
 
 /* переходы */
-const ORDER=['s-name','s-photo','s-quiz','s-text','s-boat','s-video'];
 let cur='s-name';
 function go(id){
   const a=$('#'+cur),b=$('#'+id);a.classList.remove('vis');
   setTimeout(()=>{a.classList.remove('on');b.classList.add('on');void b.offsetWidth;b.classList.add('vis');
-    cur=id;window.scrollTo(0,0);enter(id)},900);
+    cur=id;window.scrollTo(0,0);enter(id)},700);
 }
 function enter(id){
   if(id==='s-photo')startCam();else stopCam();
@@ -287,12 +302,12 @@ function nudge(el,hint,msg){$(hint).textContent=msg;el.classList.remove('shake')
 /* имя */
 const nameIn=$('#nameIn');
 nameIn.oninput=()=>$('#nameHint').textContent='';
-$('#nameForm').onsubmit=e=>{e.preventDefault();S.name=nameIn.value.trim();
-  if(!S.name)return nudge(nameIn,'#nameHint','машине нужно твоё имя');
+$('#nameForm').onsubmit=e=>{e.preventDefault();S.name=cap(nameIn.value.trim());
+  if(!S.name)return nudge(nameIn,'#nameHint','Сначала напиши имя');
   startAudio();
-  $('#photoTitle').innerHTML='';$('#photoTitle').append(S.name+', ');const bb=document.createElement('b');bb.textContent='посмотри в свет';$('#photoTitle').append(bb);
-  $('#photoCap').textContent=S.name+' — '+dateStr;
-  setTimeout(()=>go('s-photo'),1100)};
+  $('#photoTitle').textContent=S.name+', нужна фотография';
+  $('#photoCap').textContent=S.name+', '+dateStr;
+  go('s-photo')};
 
 /* фото */
 let stream=null;const cam=$('#cam');
@@ -307,7 +322,7 @@ function toPhoto(src,sw,sh,mirror){
   const r=Math.max(960/sw,720/sh),w=sw*r,h=sh*r;
   if(mirror){x.translate(960,0);x.scale(-1,1)}
   x.drawImage(src,(960-w)/2,(720-h)/2,w,h);
-  try{const im=x.getImageData(0,0,960,720),d=im.data;for(let i=0;i<d.length;i+=4){let v=.299*d[i]+.587*d[i+1]+.114*d[i+2];v=Math.max(0,Math.min(255,(v-128)*1.1+132));d[i]=d[i+1]=d[i+2]=v}x.putImageData(im,0,0)}catch(e){}
+  try{const im=x.getImageData(0,0,960,720),d=im.data;for(let i=0;i<d.length;i+=4){let v=.299*d[i]+.587*d[i+1]+.114*d[i+2];v=Math.max(0,Math.min(255,(v-128)*1.05+136));d[i]=d[i+1]=d[i+2]=v}x.putImageData(im,0,0)}catch(e){}
   const url=c.toDataURL('image/jpeg',.9),img=new Image();img.src=url;S.photo=img;
   const si=$('#shotImg');si.src=url;si.hidden=false;cam.hidden=true;$('#nocam').hidden=true;
   $('#snapBtn').hidden=true;$('#retakeBtn').hidden=false;$('#photoNext').hidden=false;
@@ -321,26 +336,25 @@ $('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Im
 $('#photoNext').onclick=()=>go('s-quiz');
 
 /* тест */
-let qi=0;
+let qi=0,busy=false;
 function showQ(i,anim=true){
   const w=$('#qWrap');const fill=()=>{
-    const Q=QUIZ[i];$('#qNum').textContent=(i+1)+' / 20';$('#qBar').style.width=(i/20*100)+'%';$('#qText').textContent=Q.q;
+    const Q=QUIZ[i];$('#qNum').textContent=(i+1)+' из 20';$('#qBar').style.width=(i/20*100)+'%';$('#qText').textContent=Q.q;
     const box=$('#qOpts');box.innerHTML='';
     Q.a.forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(S.ans[i]===j?' pick':'');b.textContent=a;b.onclick=()=>pick(j);box.append(b)});
     $('#qBack').style.visibility=i?'visible':'hidden';w.classList.remove('out')};
-  if(anim){w.classList.add('out');setTimeout(fill,400)}else fill();
+  if(anim){w.classList.add('out');setTimeout(fill,350)}else fill();
 }
-let busy=false;
 function pick(j){if(busy)return;busy=true;S.ans[qi]=j;[...$('#qOpts').children].forEach((b,k)=>b.classList.toggle('pick',k===j));
-  setTimeout(()=>{busy=false;if(qi<19){qi++;showQ(qi)}else{$('#qBar').style.width='100%';go('s-text')}},500)}
+  setTimeout(()=>{busy=false;if(qi<19){qi++;showQ(qi)}else{$('#qBar').style.width='100%';go('s-text')}},450)}
 $('#qBack').onclick=()=>{if(qi>0){qi--;showQ(qi)}};
 
-/* мысли */
+/* три вопроса */
 let ti=0;const tIn=$('#tIn');
 function showT(i,anim=true){const w=$('#tWrap');const fill=()=>{
-  $('#tNum').textContent='мысль '+(i+1)+' из 3';$('#tText').textContent=TEXTQ[i];tIn.value=S.txt[i];upd();
-  $('#tNext').textContent=i<2?'дальше':'отпустить';w.classList.remove('out');setTimeout(()=>tIn.focus({preventScroll:true}),100)};
-  if(anim){w.classList.add('out');setTimeout(fill,400)}else fill()}
+  $('#tNum').textContent='Вопрос '+(i+1)+' из 3';$('#tText').textContent=TEXTQ[i];tIn.value=S.txt[i];upd();
+  w.classList.remove('out');setTimeout(()=>tIn.focus({preventScroll:true}),100)};
+  if(anim){w.classList.add('out');setTimeout(fill,350)}else fill()}
 function upd(){S.txt[ti]=tIn.value;$('#tCount').textContent=tIn.value.length+' / 280';$('#tNext').disabled=!tIn.value.trim()}
 tIn.oninput=upd;
 $('#tNext').onclick=()=>{if(ti<2){ti++;showT(ti)}else go('s-boat')};
@@ -349,87 +363,85 @@ $('#tBack').onclick=()=>{if(ti>0){ti--;showT(ti)}else go('s-quiz')};
 /* лодка */
 function startBoat(){
   const b=document.querySelector('.boat');b.style.animation='none';void b.getBoundingClientRect();b.style.animation='';
-  $('#boatName').textContent='Спасибо, '+S.name+'. Увидимся на том берегу.';
+  $('#boatName').textContent='Спасибо, '+S.name+'.';
   const ps=[...$('#boatLines').children];ps.forEach(p=>p.classList.remove('vis'));$('#boatNext').hidden=true;
-  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('vis'),1600+i*3200));
-  setTimeout(()=>$('#boatNext').hidden=false,11000);
+  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('vis'),1200+i*2400));
+  setTimeout(()=>$('#boatNext').hidden=false,8000);
 }
 $('#boatNext').onclick=()=>go('s-video');
 
 /* ===== видео ===== */
-const W=1280,H=720,DUR=56,FONT='Montserrat, Arial, sans-serif';
-const rnd=s=>{const x=Math.sin(s*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const W=1280,H=720,DUR=56,FONT='Montserrat, Arial, sans-serif',INK='#1d1e1f',DIM='rgba(29,30,31,.55)';
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 const fade=(t,d,fi=.9,fo=.9)=>Math.max(0,Math.min(1,t/fi,(d-t)/fo));
 let X,grain=null;
 function makeGrain(){const g=document.createElement('canvas');g.width=g.height=256;const c=g.getContext('2d'),im=c.createImageData(256,256);
   for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}c.putImageData(im,0,0);return X.createPattern(g,'repeat')}
 function sp(px){if('letterSpacing' in X)X.letterSpacing=px+'px'}
-function txt(s,x,y,size,weight=300,col='#ecece8',spacing=0,align='center'){X.font=`${weight} ${size}px ${FONT}`;sp(spacing);X.fillStyle=col;X.textAlign=align;X.textBaseline='middle';X.fillText(s,x,y);sp(0)}
-function mix(parts,x,y,size,spacing){let tot=0;parts.forEach(([s,w])=>{X.font=`${w} ${size}px ${FONT}`;sp(spacing);tot+=X.measureText(s).width});
-  let cx=x-tot/2;parts.forEach(([s,w])=>{X.font=`${w} ${size}px ${FONT}`;sp(spacing);X.fillStyle='#ecece8';X.textAlign='left';X.textBaseline='middle';X.fillText(s,cx,y);cx+=X.measureText(s).width});sp(0);return tot}
+function txt(s,x,y,size,weight=400,col=INK,spacing=0){X.font=`${weight} ${size}px ${FONT}`;sp(spacing);X.fillStyle=col;X.textAlign='center';X.textBaseline='middle';X.fillText(s,x,y);sp(0)}
 function wrap(s,maxW){const words=s.split(/\s+/),out=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(X.measureText(t).width>maxW&&l){out.push(l);l=w}else l=t}if(l)out.push(l);return out}
 function lin(x1,y1,x2,y2,col){X.strokeStyle=col;X.lineWidth=1;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()}
-function scene(t,floor=1){
-  X.fillStyle='#111213';X.fillRect(0,0,W,H);let g;
-  // луч
-  g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.035)');g.addColorStop(1,'rgba(255,255,255,.14)');X.fillStyle=g;{const ga=X.globalAlpha;for(let k=0;k<6;k++){const w=W*(.1+k*.06);X.globalAlpha=ga/4;X.fillRect(W/2-w/2,0,w,H)}X.globalAlpha=ga}
-  // туман
-  for(let i=0;i<3;i++){const x=W*(.5+.4*Math.sin(t*.05+i*1.9)),y=H*(.55+.3*Math.cos(t*.04+i*2.4)),r=300;const fg=X.createRadialGradient(x,y,0,x,y,r);fg.addColorStop(0,'rgba(240,240,236,.05)');fg.addColorStop(1,'rgba(240,240,236,0)');X.fillStyle=fg;X.fillRect(0,0,W,H)}
-  // пол из света
-  if(floor>0){X.save();X.translate(W/2,H*.98);X.scale(1,.32);const fl=X.createRadialGradient(0,0,0,0,0,W*.46);fl.addColorStop(0,`rgba(240,240,236,${.9*floor})`);fl.addColorStop(.45,`rgba(240,240,236,${.32*floor})`);fl.addColorStop(1,'rgba(240,240,236,0)');X.fillStyle=fl;X.fillRect(-W,-W,W*2,W*2);X.restore()}
+function colRect(x,w,bottom,c1,c2,a=1){const g=X.createLinearGradient(x,0,x+w,0);g.addColorStop(0,c1);g.addColorStop(1,c2);X.globalAlpha*=a;X.fillStyle=g;X.fillRect(x,0,w,bottom);X.globalAlpha/=a}
+function scene(t){
+  let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f5f5f2');g.addColorStop(.55,'#ebebe7');g.addColorStop(1,'#e2e1dd');X.fillStyle=g;X.fillRect(0,0,W,H);
+  const ga=X.globalAlpha;X.globalAlpha=1;
+  colRect(W*.27,W*.06,H*.7,'#dddcd8','#ecebe8',.7);colRect(W*.67,W*.06,H*.7,'#e6e5e2','#d8d7d3',.7);
+  colRect(W*.09,W*.11,H*.76,'#cfcfcb','#f3f3f0');colRect(W*.8,W*.11,H*.76,'#d6d6d2','#c9c9c5');
+  g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.6,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=g;
+  for(let k=0;k<5;k++){const w=W*(.1+k*.06);X.globalAlpha=.25;X.fillRect(W/2-w/2,0,w,H)}X.globalAlpha=1;
+  for(let i=0;i<5;i++){const x=W*(.5+.45*Math.sin(t*.05+i*1.7)),y=H*(.5+.35*Math.cos(t*.04+i*2.3)),r=320;const fg=X.createRadialGradient(x,y,0,x,y,r);fg.addColorStop(0,'rgba(255,255,255,.6)');fg.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=fg;X.fillRect(0,0,W,H)}
+  g=X.createLinearGradient(0,H*.48,0,H);g.addColorStop(0,'rgba(242,242,239,0)');g.addColorStop(.45,'rgba(242,242,239,.85)');g.addColorStop(1,'#f0f0ed');X.fillStyle=g;X.fillRect(0,H*.48,W,H*.52);
+  X.globalAlpha=ga;
 }
-function figure(x,y,s,a=1){X.save();X.globalAlpha=a;X.translate(x,y);X.scale(s,s);X.fillStyle='#0d0d0d';X.beginPath();X.arc(4.5,2.6,2.4,0,7);X.fill();
+function figure(x,y,s){X.save();X.translate(x,y);X.scale(s,s);X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(4.5,26,14,2,0,0,7);X.fill();X.fillStyle='#1a1a1a';X.beginPath();X.arc(4.5,2.6,2.4,0,7);X.fill();
   X.beginPath();X.moveTo(1.6,6.2);X.lineTo(7.4,6.2);X.lineTo(8.6,19.6);X.lineTo(7.2,19.8);X.lineTo(6.6,25.8);X.lineTo(2.4,25.8);X.lineTo(1.8,19.8);X.lineTo(.4,19.6);X.closePath();X.fill();X.restore()}
-function boatShape(){X.beginPath();X.moveTo(-46,0);X.lineTo(46,0);X.lineTo(32,14);X.lineTo(-32,14);X.closePath();X.rect(-1,-66,2,66);
-  X.moveTo(4,-62);X.lineTo(38,-6);X.lineTo(4,-6);X.closePath();X.moveTo(-4,-50);X.lineTo(-28,-6);X.lineTo(-4,-6);X.closePath();X.fill()}
+function rowboat(t){X.beginPath();X.moveTo(-58,-10);X.quadraticCurveTo(-54,2,-38,8);X.lineTo(38,8);X.quadraticCurveTo(54,2,58,-10);X.quadraticCurveTo(0,-5,-58,-10);X.fill();
+  X.beginPath();X.arc(4,-31,4.6,0,7);X.fill();X.beginPath();X.moveTo(-3,-25);X.lineTo(10,-25);X.lineTo(12,-8);X.lineTo(-5,-8);X.closePath();X.fill();
+  X.save();X.translate(2,-14);X.rotate(Math.sin(t*1.75)*.26);X.strokeStyle=X.fillStyle;X.lineWidth=2.4;X.lineCap='round';X.beginPath();X.moveTo(0,0);X.lineTo(-48,30);X.stroke();X.restore()}
 
 function frame(t){
-  let floor=1;if(t>=42&&t<50)floor=.25;
-  scene(t,floor);
-  if(t<6){const l=t,a=fade(l,6,1.2,.9);X.globalAlpha=a;
-    mix([['МАШИНА ',300],['ВРЕМЕНИ',600]],W/2,290,46,8);
-    X.globalAlpha=a*ease((l-1.3)/1.4);txt(S.name,W/2,380,64,200,'#ecece8',2);
-    X.globalAlpha=a*ease((l-2)/1.4);txt(dateStr.toUpperCase(),W/2,450,14,400,'rgba(236,236,232,.6)',5)}
-  else if(t<12){const l=t-6,a=fade(l,6,1.1,.9),up=(1-ease(l/1.6))*30;X.globalAlpha=a;
+  scene(t);
+  if(t<6){const a=fade(t,6,1.2,.9);X.globalAlpha=a;
+    txt('МАШИНА ВРЕМЕНИ',W/2,280,40,300,INK,6);
+    X.globalAlpha=a*ease((t-1.2)/1.2);txt(S.name,W/2,360,60,300);
+    X.globalAlpha=a*ease((t-1.8)/1.2);txt(dateStr,W/2,430,18,400,DIM,1)}
+  else if(t<12){const l=t-6,a=fade(l,6,1.1,.9),up=(1-ease(l/1.6))*24;X.globalAlpha=a;
     const pw=480,ph=360,px=W/2-pw/2,py=H/2-ph/2-40+up;
-    X.strokeStyle='rgba(236,236,232,.28)';X.lineWidth=1;X.strokeRect(px-12.5,py-12.5,pw+25,ph+25);
-    if(S.photo&&S.photo.complete&&S.photo.naturalWidth)X.drawImage(S.photo,px,py,pw,ph);else{X.fillStyle='#222';X.fillRect(px,py,pw,ph)}
-    X.globalAlpha=a*(1-ease(l/2.6));X.fillStyle='#f0f0ec';X.fillRect(px,py,pw,ph);X.globalAlpha=a;
-    txt((S.name+' — '+today.getFullYear()).toUpperCase(),W/2,py+ph+48,14,400,'rgba(236,236,232,.7)',5)}
-  else if(t<27){const l=t-12,p=Math.min(4,Math.floor(l/3)),pl=l-p*3,a=fade(pl,3,.5,.5);
-    X.globalAlpha=fade(l,15,.7,.7);txt('ТВОЙ ГОД В ДВАДЦАТИ ОТВЕТАХ',W/2,92,14,400,'rgba(236,236,232,.6)',6);
-    for(let k=0;k<4;k++){const i=p*4+k,Q=QUIZ[i],ans=S.ans[i]==null?'—':Q.a[S.ans[i]],ap=ease((pl-k*.2)/.7);if(ap<=0)continue;
-      const cx=k%2?W*.69:W*.31,cy=k<2?236:420;X.globalAlpha=a*ap;
-      txt(Q.k.toUpperCase(),cx,cy-46,11,400,'rgba(236,236,232,.5)',4);
-      let fs=32;X.font=`300 ${fs}px ${FONT}`;while(X.measureText(ans).width>420&&fs>20){fs-=2;X.font=`300 ${fs}px ${FONT}`}
-      txt(ans,cx,cy+(1-ap)*10,fs,300);const w=60*ap;lin(cx-w/2,cy+38,cx+w/2,cy+38,'rgba(236,236,232,.5)')}
-    X.globalAlpha=a*.6;txt((p+1)+' / 5',W/2,540,11,400,'rgba(236,236,232,.6)',4)}
+    X.fillStyle='rgba(255,255,255,.7)';X.fillRect(px-12,py-12,pw+24,ph+24);X.strokeStyle='rgba(29,30,31,.2)';X.lineWidth=1;X.strokeRect(px-12.5,py-12.5,pw+25,ph+25);
+    if(S.photo&&S.photo.complete&&S.photo.naturalWidth)X.drawImage(S.photo,px,py,pw,ph);else{X.fillStyle='#d4d4d0';X.fillRect(px,py,pw,ph)}
+    X.globalAlpha=a*(1-ease(l/2.4));X.fillStyle='#f4f4f1';X.fillRect(px,py,pw,ph);X.globalAlpha=a;
+    txt(S.name+', '+today.getFullYear(),W/2,py+ph+46,18,400,DIM,1)}
+  else if(t<27){const l=t-12,p=Math.min(4,Math.floor(l/3)),pl=l-p*3,a=fade(pl,3,.45,.45);
+    X.globalAlpha=fade(l,15,.6,.6);txt('Год в двадцати ответах',W/2,96,18,400,DIM,1);
+    for(let k=0;k<4;k++){const i=p*4+k,Q=QUIZ[i],ans=S.ans[i]==null?'Без ответа':Q.a[S.ans[i]],ap=ease((pl-k*.18)/.6);if(ap<=0)continue;
+      const cx=k%2?W*.68:W*.32,cy=k<2?240:420;X.globalAlpha=a*ap;
+      txt(cap(Q.k),cx,cy-42,15,400,DIM);
+      let fs=30;X.font=`400 ${fs}px ${FONT}`;while(X.measureText(ans).width>440&&fs>18){fs-=2;X.font=`400 ${fs}px ${FONT}`}
+      txt(ans,cx,cy+(1-ap)*8,fs,400)}
+    X.globalAlpha=a*.7;txt((p+1)+' / 5',W/2,540,14,400,DIM)}
   else if(t<42){const l=t-27,i=Math.min(2,Math.floor(l/5)),pl=l-i*5,a=fade(pl,5,.6,.6);X.globalAlpha=a;
-    X.font=`400 18px ${FONT}`;wrap(TEXTQ[i],820).forEach((s,k)=>txt(s,W/2,140+k*28,18,400,'rgba(236,236,232,.55)'));
-    const s=S.txt[i]||'…',sp2=Math.max(30,s.length/3),shown=s.slice(0,Math.floor(Math.max(0,pl-.5)*sp2));
-    const fs=s.length>180?26:s.length>90?32:40;X.font=`300 ${fs}px ${FONT}`;const full=wrap(s,900),lines=wrap(shown,900);
-    const top=H/2-30-(full.length-1)*fs*.75;lin(W/2-24,top-fs-14,W/2+24,top-fs-14,'rgba(236,236,232,.5)');
-    lines.forEach((ln,k)=>txt(ln,W/2,top+k*fs*1.5,fs,300))}
-  else if(t<50){const l=t-42,a=fade(l,8,1.2,1.2);X.globalAlpha=a;
-    X.save();X.translate(W/2,H*.66);X.scale(1,.24);const pl=X.createRadialGradient(0,0,0,0,0,W*.55);pl.addColorStop(0,'rgba(240,240,236,.95)');pl.addColorStop(.5,'rgba(240,240,236,.35)');pl.addColorStop(1,'rgba(240,240,236,0)');X.fillStyle=pl;X.fillRect(-W,-W*2,W*2,W*4);X.restore();
-    for(let i=0;i<7;i++){const y=H*.66+8+i*8,w=80+i*70;X.globalAlpha=a*(1-i/8)*.6;lin(W/2-w,y,W/2-w+w*.7,y,'rgba(17,17,17,.4)');lin(W/2+w*.05,y,W/2+w*.55,y,'rgba(17,17,17,.4)')}
-    X.globalAlpha=a;const bx=-100+(W+200)*(l/8);X.save();X.translate(bx,H*.66-2+Math.sin(t*1.6)*2);X.rotate(Math.sin(t*1.3)*.03);X.scale(1.3,1.3);X.fillStyle='#0f0f10';boatShape();
-    X.scale(1,-.5);X.translate(0,-30);X.globalAlpha=a*.12;boatShape();X.restore();
-    X.globalAlpha=a*fade(l,8,2,1.5);mix([['ЛОДКА УВОЗИТ ЭТОТ ГОД В ',300],['БЕЗВРЕМЕНЬЕ',600]],W/2,170,22,5)}
+    X.font=`400 18px ${FONT}`;wrap(TEXTQ[i],820).forEach((s,k)=>txt(s,W/2,150+k*28,18,400,DIM));
+    const s=S.txt[i]||'Без ответа',spd=Math.max(30,s.length/3),shown=s.slice(0,Math.floor(Math.max(0,pl-.5)*spd));
+    const fs=s.length>180?26:s.length>90?32:38;X.font=`400 ${fs}px ${FONT}`;const full=wrap(s,900),lines=wrap(shown,900);
+    const top=H/2-20-(full.length-1)*fs*.75;lines.forEach((ln,k)=>txt(ln,W/2,top+k*fs*1.5,fs,400))}
+  else if(t<50){const l=t-42,a=fade(l,8,1.2,1.2);X.globalAlpha=a;const wy=H*.62;
+    const hg=X.createLinearGradient(0,0,W,0);hg.addColorStop(0,'rgba(29,30,31,0)');hg.addColorStop(.2,'rgba(29,30,31,.3)');hg.addColorStop(.8,'rgba(29,30,31,.3)');hg.addColorStop(1,'rgba(29,30,31,0)');X.fillStyle=hg;X.fillRect(0,wy,W,1);
+    for(let i=0;i<6;i++){const y=wy+12+i*11,w=90+i*80;X.globalAlpha=a*(1-i/7)*.5;lin(W/2-w,y,W/2-w+w*.6,y,INK);lin(W/2+w*.1,y,W/2+w*.6,y,INK)}
+    X.globalAlpha=a;const bx=-90+(W+180)*(l/8);X.save();X.translate(bx,wy+Math.sin(t*1.75)*1.5);X.scale(1.3,1.3);X.fillStyle=INK;rowboat(t);
+    X.globalAlpha=a*.12;X.scale(1,-.45);X.translate(0,-22);rowboat(t);X.restore();
+    X.globalAlpha=a*fade(l,8,2,1.5);txt('Лодка увозит этот год',W/2,170,24,400,INK,1)}
   else{const l=t-50,a=Math.min(1,l/1.4);X.globalAlpha=a;
-    let fs=40;X.font=`300 ${fs}px ${FONT}`;sp(6);while(X.measureText('УВИДИМСЯ В СЛЕДУЮЩЕМ ГОДУ').width>1000&&fs>24){fs-=2;X.font=`300 ${fs}px ${FONT}`}sp(0);
-    mix([['УВИДИМСЯ В ',300],['СЛЕДУЮЩЕМ',600],[' ГОДУ',300]],W/2,H/2-70,fs,6);
-    X.globalAlpha=a*ease((l-1)/1.4);txt(S.name,W/2,H/2+4,26,200,'rgba(236,236,232,.75)',3);
-    X.globalAlpha=ease((l-.4)/1.6);figure(W/2-7,H*.86,1.6)}
+    txt('УВИДИМСЯ В СЛЕДУЮЩЕМ ГОДУ',W/2,H/2-70,36,300,INK,5);
+    X.globalAlpha=a*ease((l-1)/1.4);txt(S.name,W/2,H/2,24,400,DIM,1);
+    X.globalAlpha=ease((l-.4)/1.6);figure(W/2-7,H*.84,1.6)}
   X.globalAlpha=1;
-  if(grain){X.save();X.globalAlpha=.07;X.globalCompositeOperation='overlay';X.translate(Math.random()*256,Math.random()*256);X.fillStyle=grain;X.fillRect(-256,-256,W+512,H+512);X.restore()}
-  if(t>DUR-1.6){X.globalAlpha=Math.min(1,(t-(DUR-1.6))/1.4);X.fillStyle='#0c0d0e';X.fillRect(0,0,W,H);X.globalAlpha=1}
+  if(grain){X.save();X.globalAlpha=.04;X.globalCompositeOperation='multiply';X.translate(Math.random()*256,Math.random()*256);X.fillStyle=grain;X.fillRect(-256,-256,W+512,H+512);X.restore()}
+  if(t>DUR-1.6){X.globalAlpha=Math.min(1,(t-(DUR-1.6))/1.4);X.fillStyle='#f4f4f1';X.fillRect(0,0,W,H);X.globalAlpha=1}
 }
 
 async function render(){
   const cv=$('#cv');X=cv.getContext('2d');grain=makeGrain();
-  try{await Promise.race([Promise.all([document.fonts.load(`300 40px Montserrat`),document.fonts.load(`600 40px Montserrat`),document.fonts.load(`200 40px Montserrat`)]),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  try{await Promise.race([Promise.all([document.fonts.load(`300 40px Montserrat`),document.fonts.load(`400 40px Montserrat`)]),new Promise(r=>setTimeout(r,3000))])}catch(e){}
   startAudio();try{if(AC&&AC.state==='suspended')await AC.resume()}catch(e){}
   if(!window.MediaRecorder||!cv.captureStream){$('#renderTxt').textContent='Этот браузер не умеет записывать видео. Открой сайт в Chrome, Edge или Safari.';return}
   const tracks=[...cv.captureStream(30).getVideoTracks()];
@@ -442,14 +454,14 @@ async function render(){
     $('#outVid').src=url;const dl=$('#dlLink');dl.href=url;dl.download=`mashina-vremeni-${S.name}.${ext}`;
     dl.onclick=async ev=>{try{const d=await claude.use('downloads');if(!d)return;ev.preventDefault();await d.save({filename:dl.download,data:blob})}catch(e){}};
     $('#renderBox').hidden=true;$('#doneBox').hidden=false;
-    $('#mailNote').textContent=`Адрес ${S.mail} сохранён. В этой версии письмо ещё не отправляется — видео можно скачать кнопкой выше.`};
+    $('#mailNote').textContent=`Почта ${S.mail} сохранена, но в этой версии письмо пока не отправляется. Скачай видео кнопкой выше.`};
   rec.start(500);const t0=performance.now();
   const loop=()=>{const t=(performance.now()-t0)/1000;frame(Math.min(t,DUR));$('#barFill').style.width=Math.min(100,t/DUR*100)+'%';
     if(t<DUR)requestAnimationFrame(loop);else setTimeout(()=>rec.stop(),300)};
   loop();
 }
 $('#mailForm').onsubmit=e=>{e.preventDefault();const m=$('#mailIn').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return nudge($('#mailIn'),'#mailHint','проверь адрес почты');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return nudge($('#mailIn'),'#mailHint','Проверь адрес почты');
   S.mail=m;$('#mailForm').hidden=true;$('#renderBox').hidden=false;render()};
 $('#againBtn').onclick=()=>location.reload();
 }
